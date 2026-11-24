@@ -7,7 +7,7 @@ USB MIDI 2.0 device on the **Teensy 4.1** (Cortex-M7 @ 600 MHz, 1 MB SRAM). Firs
 
 ![teensy41-midi2 banner](monitor/properties.png)
 
-> ![override](https://img.shields.io/badge/-override-purple.svg) **Cores fork + USB names override.** Built against the Teensy cores fork [`sauloverissimo/cores`](https://github.com/sauloverissimo/cores/tree/feature/usb-midi2-descriptors) branch `feature/usb-midi2-descriptors` (USB MIDI 2.0 descriptor + raw I/O primitives, +625 LOC over PaulStoffregen master, not yet submitted upstream). Overlay `teensy4/usb.c`, `teensy4/usb_desc.{c,h}`, `teensy4/usb_midi2.{c,h}` onto your Teensyduino install at `~/.arduino15/packages/teensy/hardware/avr/<version>/cores/teensy4/`. Manufacturer + Product strings come from `src/usb_names_override.c` via the cores' weak-alias hook (`usb_names.h`).
+> ![override](https://img.shields.io/badge/-override-purple.svg) **Cores fork + USB names override.** Built against the Teensy cores fork [`sauloverissimo/cores`](https://github.com/sauloverissimo/cores/tree/feature/usb-midi2-descriptors) branch `feature/usb-midi2-descriptors` (USB MIDI 2.0 descriptor + raw I/O primitives, submitted upstream as [PaulStoffregen/cores#803](https://github.com/PaulStoffregen/cores/pull/803)). Overlay the eight files the fork changes in `teensy4/` (`usb.c`, `usb_desc.c`, `usb_desc.h`, `usb_midi.c`, `usb_midi.h`, `usb_midi2.c`, `usb_midi2.h`, `usb_names.h`) onto your Teensyduino install at `~/.arduino15/packages/teensy/hardware/avr/<version>/cores/teensy4/`. Manufacturer + Product strings come from `src/usb_names_override.c` via the cores' weak-alias hook (`usb_names.h`).
 
 > ![boards](https://img.shields.io/badge/-boards-blue.svg) **USB Type menu entries.** The cores fork carries the USB MIDI 2.0 implementation, but the Arduino IDE Tools > USB Type menu entries live one level up in the Teensyduino install. Copy [`boards.local.txt`](boards.local.txt) into `~/.arduino15/packages/teensy/hardware/avr/<version>/` (Linux / macOS) or `C:\Program Files (x86)\Arduino\hardware\teensy\avr\` (Windows, IDE 1.x), then restart the Arduino IDE. The snippet was contributed by **h4yn0nnym0u5e** via the [PJRC forum thread #55239, post #368245](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/post-368245), and covers Teensy 4.1, 4.0 and MicroMod.
 
@@ -40,6 +40,8 @@ In the Arduino IDE: Tools > USB Type > MIDI2 before pressing Upload.
 ## Troubleshooting
 
 **`#error "midi2cpp requires C++17 or newer"`.** The Teensyduino in use is older than 1.60, which defaulted to `gnu++14`. Teensyduino 1.60+ already builds with `-std=gnu++17`, so updating removes the error. To stay on an older Teensyduino, add `-std=gnu++17` to `teensy41.build.flags.cpp` in `hardware/teensy/avr/boards.txt`. Reported by **yeahtuna** on the [PJRC forum thread #55239](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/).
+
+**`undefined reference to 'usb_midi_write_packed_n'`** (Teensyduino 1.60) **or `implicit declaration of function 'usb_midi_write_packed_n'`** (Teensyduino 1.62). The overlay is missing `usb_midi.c` and `usb_midi.h`. Copy all eight files listed above. Reported by **yeahtuna** on the [PJRC forum thread #55239](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/).
 
 **Arduino IDE 1.8.19 (classic).** The paths above target the Arduino IDE 2.x / arduino-cli layout (`~/.arduino15/packages/teensy/hardware/avr/<version>/`). On the classic IDE 1.8.19 the cores fork overlays onto `<arduino>/hardware/teensy/avr/cores/teensy4/`, and `boards.local.txt` goes in `<arduino>/hardware/teensy/avr/`.
 
