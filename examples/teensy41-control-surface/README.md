@@ -7,7 +7,7 @@ Hardware-driven USB MIDI 2.0 control surface on the **Teensy 4.1**. 4 pots send 
 
 > ![override](https://img.shields.io/badge/-override-purple.svg) **Cores fork + USB names override.** Built against the Teensy cores fork [`sauloverissimo/cores`](https://github.com/sauloverissimo/cores/tree/feature/usb-midi2-descriptors) branch `feature/usb-midi2-descriptors`, submitted upstream as [PaulStoffregen/cores#803](https://github.com/PaulStoffregen/cores/pull/803). Overlay the eight files the fork changes in `teensy4/` (`usb.c`, `usb_desc.c`, `usb_desc.h`, `usb_midi.c`, `usb_midi.h`, `usb_midi2.c`, `usb_midi2.h`, `usb_names.h`) onto your Teensyduino install at `~/.arduino15/packages/teensy/hardware/avr/<version>/cores/teensy4/`. Manufacturer + Product strings come from `src/usb_names_override.c` via the cores' weak-alias hook (`usb_names.h`).
 
-> ![boards](https://img.shields.io/badge/-boards-blue.svg) **USB Type menu entries.** The cores fork carries the USB MIDI 2.0 implementation, but the Arduino IDE Tools > USB Type menu entries live one level up in the Teensyduino install. Copy [`boards.local.txt`](boards.local.txt) into `~/.arduino15/packages/teensy/hardware/avr/<version>/` (Linux / macOS) or `C:\Program Files (x86)\Arduino\hardware\teensy\avr\` (Windows, IDE 1.x), then restart the Arduino IDE. The snippet was contributed by **h4yn0nnym0u5e** via the [PJRC forum thread #55239, post #368245](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/post-368245), and covers Teensy 4.1, 4.0 and MicroMod.
+> ![boards](https://img.shields.io/badge/-boards-blue.svg) **USB Type menu entries.** The cores fork carries the USB MIDI 2.0 implementation, but the Arduino IDE Tools > USB Type menu entries live one level up in the Teensyduino install. Copy [`boards.local.txt`](boards.local.txt) into `~/.arduino15/packages/teensy/hardware/avr/<version>/` (Linux / macOS) or `C:\Users\<user>\AppData\Local\Arduino15\packages\teensy\hardware\avr\<version>\` (Windows; `C:\Program Files (x86)\Arduino\hardware\teensy\avr\` on an IDE 1.x with the Teensyduino installer), then restart the Arduino IDE. The snippet was contributed by **h4yn0nnym0u5e** via the [PJRC forum thread #55239, post #368245](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/post-368245), and covers Teensy 4.1, 4.0 and MicroMod.
 
 ## USB identity
 
@@ -42,7 +42,7 @@ arduino-cli compile -b teensy:avr:teensy41:usb=midi2 .
 arduino-cli upload  -b teensy:avr:teensy41:usb=midi2 -p <port> .
 ```
 
-In the Arduino IDE: Tools > USB Type > **MIDI2** before Upload. Requires Teensyduino 1.60+, the cores fork overlaid, and the `midi2cpp` Arduino library on the sketchbook (the midi2 core is bundled).
+In the Arduino IDE: Tools > USB Type > **MIDI 2.0** before Upload. Requires Teensyduino 1.60+, the cores fork overlaid, and the `midi2cpp` Arduino library on the sketchbook (the midi2 core is bundled).
 
 Hardware validated 2026-05-27 on Linux ALSA (`/dev/snd/umpC*D0`): all 4 pots emitting CC1/74/71/91 with 32-bit values, all 4 switches emitting NoteOn/Off on notes 60..63, JR Timestamp heartbeat at 500 ms, decoded natively as MIDI 2.0.
 

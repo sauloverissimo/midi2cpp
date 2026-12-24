@@ -4,7 +4,7 @@
 // Requires:
 //   - Teensyduino with the cores fork sauloverissimo/cores
 //     branch feature/usb-midi2-descriptors applied to teensy4/.
-//   - Arduino IDE > Tools > USB Type > MIDI2
+//   - Arduino IDE > Tools > USB Type > MIDI 2.0
 //   - midi2cpp Arduino library (sauloverissimo/midi2cpp); the midi2
 //     core is bundled, no separate midi2 library needed.
 //

@@ -9,7 +9,7 @@ USB MIDI 2.0 device on the **Teensy 4.1** (Cortex-M7 @ 600 MHz, 1 MB SRAM). Firs
 
 > ![override](https://img.shields.io/badge/-override-purple.svg) **Cores fork + USB names override.** Built against the Teensy cores fork [`sauloverissimo/cores`](https://github.com/sauloverissimo/cores/tree/feature/usb-midi2-descriptors) branch `feature/usb-midi2-descriptors` (USB MIDI 2.0 descriptor + raw I/O primitives, submitted upstream as [PaulStoffregen/cores#803](https://github.com/PaulStoffregen/cores/pull/803)). Overlay the eight files the fork changes in `teensy4/` (`usb.c`, `usb_desc.c`, `usb_desc.h`, `usb_midi.c`, `usb_midi.h`, `usb_midi2.c`, `usb_midi2.h`, `usb_names.h`) onto your Teensyduino install at `~/.arduino15/packages/teensy/hardware/avr/<version>/cores/teensy4/`. Manufacturer + Product strings come from `src/usb_names_override.c` via the cores' weak-alias hook (`usb_names.h`).
 
-> ![boards](https://img.shields.io/badge/-boards-blue.svg) **USB Type menu entries.** The cores fork carries the USB MIDI 2.0 implementation, but the Arduino IDE Tools > USB Type menu entries live one level up in the Teensyduino install. Copy [`boards.local.txt`](boards.local.txt) into `~/.arduino15/packages/teensy/hardware/avr/<version>/` (Linux / macOS) or `C:\Program Files (x86)\Arduino\hardware\teensy\avr\` (Windows, IDE 1.x), then restart the Arduino IDE. The snippet was contributed by **h4yn0nnym0u5e** via the [PJRC forum thread #55239, post #368245](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/post-368245), and covers Teensy 4.1, 4.0 and MicroMod.
+> ![boards](https://img.shields.io/badge/-boards-blue.svg) **USB Type menu entries.** The cores fork carries the USB MIDI 2.0 implementation, but the Arduino IDE Tools > USB Type menu entries live one level up in the Teensyduino install. Copy [`boards.local.txt`](boards.local.txt) into `~/.arduino15/packages/teensy/hardware/avr/<version>/` (Linux / macOS) or `C:\Users\<user>\AppData\Local\Arduino15\packages\teensy\hardware\avr\<version>\` (Windows; `C:\Program Files (x86)\Arduino\hardware\teensy\avr\` on an IDE 1.x with the Teensyduino installer), then restart the Arduino IDE. The snippet was contributed by **h4yn0nnym0u5e** via the [PJRC forum thread #55239, post #368245](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/post-368245), and covers Teensy 4.1, 4.0 and MicroMod.
 
 ## USB identity
 
@@ -35,7 +35,9 @@ arduino-cli compile -b teensy:avr:teensy41:usb=midi2 .
 arduino-cli upload  -b teensy:avr:teensy41:usb=midi2 -p <port> .
 ```
 
-In the Arduino IDE: Tools > USB Type > MIDI2 before pressing Upload.
+In the Arduino IDE: Tools > USB Type > MIDI 2.0 before pressing Upload.
+
+For USB audio on the same cable, choose **Serial + MIDI 2.0 + Audio** (`usb=midi2serialaudio`). It pairs the MIDI 2.0 endpoint with the audio interface of the stock Serial + MIDI + Audio type. Build-tested on Teensyduino 1.62; hardware reports are welcome on the [PJRC forum thread](https://forum.pjrc.com/index.php?threads/midi-2-0.55239/).
 
 ## Troubleshooting
 
