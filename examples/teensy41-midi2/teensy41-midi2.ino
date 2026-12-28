@@ -46,6 +46,18 @@ static uint32_t plat_rng() {
     return s;
 }
 
+// Unsolicited identity, sent when the host selects MIDI 2.0.
+static void announceIdentity()
+{
+	auto& midi = backend.device();
+	midi.sendEndpointInfo(1, 1, true, 1, true, true, false, true);
+	midi.sendDeviceIdentity(kMfrId, kFamilyId, kModelId, kVersion);
+	midi.sendEndpointNameUpdate("Teensy41");
+	midi.sendProductInstanceIdUpdate("Teensy41-showcase-0001");
+	midi.sendFbInfo(true, 0, 3, 3, 0, 1, 2, 1);
+	midi.sendFbNameUpdate(0, "Main");
+}
+
 void setup()
 {
 	backend.begin();
@@ -79,14 +91,6 @@ void setup()
 		midi.sendStreamConfigNotify(protocol);
 	});
 
-	// Unsolicited identity at boot for hosts that captured enumeration early.
-	midi.sendEndpointInfo(1, 1, true, 1, true, true, false, true);
-	midi.sendDeviceIdentity(kMfrId, kFamilyId, kModelId, kVersion);
-	midi.sendEndpointNameUpdate("Teensy41");
-	midi.sendProductInstanceIdUpdate("Teensy41-showcase-0001");
-	midi.sendFbInfo(true, 0, 3, 3, 0, 1, 2, 1);
-	midi.sendFbNameUpdate(0, "Main");
-
 	// MIDI-CI: identity + profile + 2 properties
 	ci.setRngFn(plat_rng);
 	ci.begin(kMfrId, kFamilyId, kModelId, kVersion);
@@ -104,6 +108,13 @@ void setup()
 void loop()
 {
 	backend.task();
+
+	static uint8_t last_alt = 0;
+	const uint8_t alt = backend.device().altSetting();
+	if (alt != last_alt) {
+		last_alt = alt;
+		if (alt == 1) announceIdentity();
+	}
 
 	uint32_t now = millis();
 	if (now - last_demo >= 5000) {

@@ -20,7 +20,12 @@ void Backend::begin(uint16_t jrHeartbeatMs)
 
 void Backend::task()
 {
-	dev_.setAltSetting(usbMIDI2.altSetting());
+	const uint8_t alt = usbMIDI2.altSetting();
+	dev_.setAltSetting(alt);
+	if (alt == 0) {
+		// MIDI 1.0 host: its messages arrive in usbMIDI, read them so the queue never fills
+		while (usbMIDI.read()) ;
+	}
 	uint32_t words[4];
 	uint8_t  count;
 	while (usbMIDI2.read(words, &count)) {

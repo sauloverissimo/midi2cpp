@@ -70,6 +70,18 @@ static uint32_t plat_rng() {
     return s;
 }
 
+// Unsolicited identity, sent when the host selects MIDI 2.0.
+static void announceIdentity()
+{
+	auto &midi = backend.device();
+	midi.sendEndpointInfo(1, 1, true, 1, true, true, false, true);
+	midi.sendDeviceIdentity(kMfrId, kFamilyId, kModelId, kVersion);
+	midi.sendEndpointNameUpdate("Teensy41 CS");
+	midi.sendProductInstanceIdUpdate("Teensy41-controlsurface-0001");
+	midi.sendFbInfo(true, 0, 3, 3, 0, 1, 2, 0);
+	midi.sendFbNameUpdate(0, "Control Surface");
+}
+
 void setup()
 {
 	Serial.begin(115200);
@@ -112,14 +124,6 @@ void setup()
 		midi.sendStreamConfigNotify(protocol);
 	});
 
-	// Unsolicited identity at boot for hosts that captured enumeration early.
-	midi.sendEndpointInfo(1, 1, true, 1, true, true, false, true);
-	midi.sendDeviceIdentity(kMfrId, kFamilyId, kModelId, kVersion);
-	midi.sendEndpointNameUpdate("Teensy41 CS");
-	midi.sendProductInstanceIdUpdate("Teensy41-controlsurface-0001");
-	midi.sendFbInfo(true, 0, 3, 3, 0, 1, 2, 0);
-	midi.sendFbNameUpdate(0, "Control Surface");
-
 	// MIDI-CI: identity + PE resources (same package as teensy41-midi2)
 	ci.setRngFn(plat_rng);
 	ci.begin(kMfrId, kFamilyId, kModelId, kVersion);
@@ -141,6 +145,13 @@ void setup()
 void loop()
 {
 	backend.task();
+
+	static uint8_t last_alt = 0;
+	const uint8_t alt = backend.device().altSetting();
+	if (alt != last_alt) {
+		last_alt = alt;
+		if (alt == 1) announceIdentity();
+	}
 
 	auto &midi = backend.device();
 	uint32_t now = millis();
