@@ -5,7 +5,7 @@ USB MIDI 2.0 host on the **Teensy 4.1** (Cortex-M7 @ 600 MHz, 1 MB SRAM). First 
 
 ![teensy41-host-midi2 banner](board/banner.png)
 
-> ![override](https://img.shields.io/badge/-override-purple.svg) **USBHost_t36 fork.** Built against [`sauloverissimo/USBHost_t36`](https://github.com/sauloverissimo/USBHost_t36/tree/feature/midi2-host-base) branch `feature/midi2-host-base` (USB MIDI 2.0 host descriptor walk + Alt 1 SET_INTERFACE + raw UMP I/O, +123 LOC over PaulStoffregen master, not yet submitted upstream). Overlay `USBHost_t36.h` and `midi.cpp` onto `~/.arduino15/packages/teensy/hardware/avr/<version>/libraries/USBHost_t36/`.
+> ![override](https://img.shields.io/badge/-override-purple.svg) **USBHost_t36 fork.** Built against [`sauloverissimo/USBHost_t36`](https://github.com/sauloverissimo/USBHost_t36/tree/feature/midi2-host-base) branch `feature/midi2-host-base` (USB MIDI 2.0 host descriptor walk + Alt 1 SET_INTERFACE + raw UMP I/O, +133 LOC over PaulStoffregen master, not yet submitted upstream). Overlay `USBHost_t36.h` and `midi.cpp` onto `~/.arduino15/packages/teensy/hardware/avr/<version>/libraries/USBHost_t36/`.
 
 ## What this recipe is
 
