@@ -25,8 +25,7 @@ bool         g_was_connected = false;
 size_t platform_write_fn(uint8_t idx, const uint32_t* words, size_t count) {
     if (idx != 0) return 0;
     if (!midi1.umpMode()) return 0;
-    midi1.writeUMP(words, (uint8_t)count);
-    return count;   // transport reports no back-pressure
+    return (size_t)midi1.writeUMP(words, (uint8_t)count);
 }
 
 // Monotonic millisecond clock used by midi2::Host for CI Discovery
